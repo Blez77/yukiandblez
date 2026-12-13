@@ -69,7 +69,7 @@ const foldCard = document.querySelector('#foldCard');
 openButton.addEventListener('click', () => {
   if (opening.classList.contains('opening-active')) return;
   const invitation = document.querySelector('#invitation');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = document.documentElement.classList.contains('motion-off');
   openButton.setAttribute('aria-expanded', 'true');
 
   // Keep the envelope fixed on screen and park the page (invisible) at the top underneath it
@@ -202,7 +202,7 @@ if (updateCountdown()) setInterval(updateCountdown, 60000);
 (() => {
   const cards = document.querySelectorAll('.clock-cards .cal-card');
   if (!cards.length) return;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = document.documentElement.classList.contains('motion-off');
   const triggerFlip = (card) => {
     if (reduce) return;
     card.classList.remove('is-flipping');
@@ -496,7 +496,7 @@ new IntersectionObserver((entries, obs) => {
 (() => {
   const btn = document.querySelector('#closingSeal');
   if (!btn) return;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = document.documentElement.classList.contains('motion-off');
   btn.addEventListener('click', () => {
     btn.classList.remove('pressed'); void btn.offsetWidth; btn.classList.add('pressed');
     if (reduce) return;
@@ -526,7 +526,7 @@ new IntersectionObserver((entries, obs) => {
   const string = footer.querySelector('#redString');
   const knotB = footer.querySelector('#knotB'), knotG = footer.querySelector('#knotG');
   const hearts = footer.querySelector('#cheerHearts');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = document.documentElement.classList.contains('motion-off');
   const ease = (t) => 1 - Math.pow(1 - t, 3);
   let cheering = false, ticking = false;
 
@@ -578,7 +578,7 @@ new IntersectionObserver((entries, obs) => {
 
   // Seamless looping venue cinemagraph video (activates automatically when dist/assets/venue-loop.mp4 or .webm exists)
   const video = document.querySelector('#heroVideo');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduceMotion = document.documentElement.classList.contains('motion-off');
   if (video && !reduceMotion) {
     video.addEventListener('canplay', () => {
       video.hidden = false;
@@ -646,7 +646,7 @@ new IntersectionObserver((entries, obs) => {
   }
 
   // 4) Interactive celebration burst when tapping/clicking the venue illustration
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = document.documentElement.classList.contains('motion-off');
   stage.addEventListener('click', (e) => {
     if (reduce) return;
     const rect = stage.getBoundingClientRect();
@@ -678,7 +678,7 @@ new IntersectionObserver((entries, obs) => {
 (() => {
   const blocks = document.querySelectorAll('.onepage .block');
   if (!blocks.length) return;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = document.documentElement.classList.contains('motion-off');
 
   const dividers = [];
   blocks.forEach((block, idx) => {
@@ -749,7 +749,7 @@ new IntersectionObserver((entries, obs) => {
   if (!tl) return;
   const rows = [...tl.querySelectorAll('li')];
   if (!rows.length) return;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = document.documentElement.classList.contains('motion-off');
 
   // 1) Inject scroll-driven golden-sage spine line (append so li:first-child and nth-child order stay intact)
   const prog = document.createElement('span');
@@ -943,7 +943,7 @@ new IntersectionObserver((entries, obs) => {
   if (!svg) return;
   const paths = [...svg.querySelectorAll('.rings-path')];
   if (!paths.length) return;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = document.documentElement.classList.contains('motion-off');
 
   const prep = () => {
     paths.forEach((p, idx) => {
@@ -980,4 +980,17 @@ new IntersectionObserver((entries, obs) => {
     });
     mo.observe(invitation, { attributes: true, attributeFilter: ['class'] });
   }
+})();
+
+// Motion on/off button: animations play by default; tapping switches them off (remembered on this device)
+(() => {
+  const btn = document.querySelector('#motionToggle');
+  if (!btn) return;
+  const off = document.documentElement.classList.contains('motion-off');
+  btn.setAttribute('aria-pressed', String(!off));
+  btn.setAttribute('aria-label', off ? 'Turn animations on' : 'Turn animations off');
+  btn.addEventListener('click', () => {
+    try { localStorage.setItem('motionOff', off ? '0' : '1'); } catch (e) {}
+    location.reload();
+  });
 })();

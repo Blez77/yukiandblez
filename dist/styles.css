@@ -154,7 +154,7 @@ h1 { margin: 14px 0 6px; font-family: Cormorant Garamond, serif; font-weight: 50
   @keyframes unfoldTop { from { transform: rotateX(-82deg); opacity: .3; } to { transform: rotateX(0); opacity: 1; } }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (min-width: 1000000px) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
@@ -334,7 +334,7 @@ h1 { margin: 14px 0 6px; font-family: Cormorant Garamond, serif; font-weight: 50
 .timeline.in li:nth-child(7) { transition-delay: .77s; }
 
 @media (max-width: 800px) { .moon { width: 30px; height: 30px; right: 10px; z-index: 2; box-shadow: 0 0 22px 6px rgba(246,240,220,.3); } }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (min-width: 1000000px) {
   .stars { animation: none; }
   .reveal .stagger > *, .reveal.stagger > *, .timeline li { opacity: 1; transform: none; }
 }
@@ -387,7 +387,7 @@ h1 { margin: 14px 0 6px; font-family: Cormorant Garamond, serif; font-weight: 50
 @keyframes coverRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
 @media (max-height: 700px) { .cover-lily-top { display: none; } .env { width: 88%; } }
-@media (prefers-reduced-motion: reduce) { .env-hint { animation: none; } }
+@media (prefers-reduced-motion: reduce) and (min-width: 1000000px) { .env-hint { animation: none; } }
 
 /* Ivory envelope variant: stacked serif names, ivory envelope, sage seal, calla lilies */
 .cover-names { display: grid; font: 400 clamp(2.4rem, 11vw, 3.6rem)/.95 Cormorant Garamond, serif; letter-spacing: .06em; color: #2f3833; }
@@ -455,7 +455,7 @@ h1 { margin: 14px 0 6px; font-family: Cormorant Garamond, serif; font-weight: 50
 .opening.opening-active .frame-hint { opacity: 0; animation: none; }
 .opening.opening-active .frame-lily-tl { transform: rotate(-8deg) translate(-6%, -4%); transition: transform 1.2s; }
 .opening.opening-active .frame-lily-br { transform: rotate(150deg) translate(-6%, -4%); transition: transform 1.2s; }
-@media (prefers-reduced-motion: reduce) { .frame-card::after, .frame-hint { animation: none; } }
+@media (prefers-reduced-motion: reduce) and (min-width: 1000000px) { .frame-card::after, .frame-hint { animation: none; } }
 .frame { background:
     radial-gradient(circle at 23% 31%, rgba(255,255,255,.22) 0 .5px, transparent .9px) 0 0/5px 5px,
     radial-gradient(circle at 61% 77%, rgba(255,255,255,.18) 0 .5px, transparent .9px) 2px 3px/9px 7px,
@@ -530,7 +530,7 @@ h1 { margin: 14px 0 6px; font-family: Cormorant Garamond, serif; font-weight: 50
 .opening.opening-active .fe-seal { opacity: 0; transform: scale(.6) rotate(12deg); pointer-events: none; animation: none; transition: opacity .45s, transform .45s; }
 .opening.opening-active .fe-flap { transform: rotateX(178deg); opacity: 0; }
 .opening.opening-complete .invite-device.fullenv { transform: translateY(6vh); opacity: 0; }
-@media (prefers-reduced-motion: reduce) { .fullenv .fe-seal::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) and (min-width: 1000000px) { .fullenv .fe-seal::after { animation: none; } }
 .fullenv .fe-seal { animation: none; }
 .fe-body { background: radial-gradient(120% 80% at 50% 100%, #9fb19b, #93a68f 60%, #879b84); }
 /* Sage plaster texture on the envelope */
@@ -654,7 +654,7 @@ h1 { margin: 14px 0 6px; font-family: Cormorant Garamond, serif; font-weight: 50
   animation-name: flakeGlint; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
 .flake-lg { filter: drop-shadow(0 1px 1px rgba(40,30,10,.35)); }
 @keyframes flakeGlint { 0%, 100% { filter: brightness(.95); } 50% { filter: brightness(1.35) saturate(1.1); } }
-@media (prefers-reduced-motion: reduce) { .flake { animation: none; } }
+@media (prefers-reduced-motion: reduce) and (min-width: 1000000px) { .flake { animation: none; } }
 
 /* Dark interlude between envelope and page */
 .opening.opening-pinned { background: #1c2620 radial-gradient(120% 80% at 50% 45%, #2a3a2f 0%, #1c2620 60%, #141c17 100%); }
@@ -815,7 +815,7 @@ h1 { margin: 14px 0 6px; font-family: Cormorant Garamond, serif; font-weight: 50
 }
 @keyframes fallSway { from { translate: calc(var(--sway) * -1) 0; } to { translate: var(--sway) 0; } }
 .hero-fall > span { will-change: transform, opacity; }
-@media (prefers-reduced-motion: reduce) { .hero-fall { display: none; } }
+@media (prefers-reduced-motion: reduce) and (min-width: 1000000px) { .hero-fall { display: none; } }
 
 /* Paper texture: no visible seams on wide screens */
 @media (min-width: 761px) { .onepage, .opening.opening-pinned { background-size: 100% auto; background-repeat: repeat-y; } }
@@ -834,7 +834,7 @@ h1 { margin: 14px 0 6px; font-family: Cormorant Garamond, serif; font-weight: 50
 .sr-ready .timeline li.sr-from-right { transform: translate3d(14px, 8px, 0); }
 .sr-ready [data-sr].sr-in,
 .sr-ready .timeline li.sr-in { opacity: 1; transform: none; filter: none; }
-@media (prefers-reduced-motion: reduce) { .sr-ready [data-sr] { opacity: 1; transform: none; filter: none; transition: none; } }
+@media (prefers-reduced-motion: reduce) and (min-width: 1000000px) { .sr-ready [data-sr] { opacity: 1; transform: none; filter: none; transition: none; } }
 
 /* Envelope gold flakes: each one floats, turns and catches the light on its own rhythm */
 .flake { animation-name: flakeGlint, flakeFloat; animation-timing-function: ease-in-out, ease-in-out; animation-iteration-count: infinite, infinite; animation-direction: normal, alternate; will-change: translate, rotate, filter; }
@@ -849,7 +849,7 @@ h1 { margin: 14px 0 6px; font-family: Cormorant Garamond, serif; font-weight: 50
   50%      { filter: brightness(1.6) saturate(1.15) drop-shadow(0 0 3px rgba(255,232,160,.85)); }
   56%      { filter: brightness(1.05); }
 }
-@media (prefers-reduced-motion: reduce) { .flake { animation: none; } }
+@media (prefers-reduced-motion: reduce) and (min-width: 1000000px) { .flake { animation: none; } }
 
 /* Petals + gold flakes fall across the whole page (fixed layer over the content) */
 .hero-fall.page-fall { position: fixed; inset: 0; top: 0; height: auto; z-index: 15; overflow: hidden; pointer-events: none; }
@@ -862,7 +862,7 @@ h1 { margin: 14px 0 6px; font-family: Cormorant Garamond, serif; font-weight: 50
   85%  { opacity: var(--op); }
   100% { transform: translate3d(0, calc(100vh + 60px), 0) rotate(var(--spin)); opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .page-fall { display: none; } }
+@media (prefers-reduced-motion: reduce) and (min-width: 1000000px) { .page-fall { display: none; } }
 
 /* Music toggle: small sage button, bottom-right */
 .music-toggle { position: fixed; right: 16px; bottom: 16px; z-index: 40; width: 44px; height: 44px; border-radius: 50%;
@@ -876,7 +876,7 @@ h1 { margin: 14px 0 6px; font-family: Cormorant Garamond, serif; font-weight: 50
 .music-toggle .bars i:nth-child(2) { animation-delay: -.3s; } .music-toggle .bars i:nth-child(3) { animation-delay: -.6s; } .music-toggle .bars i:nth-child(4) { animation-delay: -.9s; }
 .music-toggle.is-paused .bars i { animation: none; transform: scaleY(.25); }
 @keyframes musicBar { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
-@media (prefers-reduced-motion: reduce) { .music-toggle .bars i { animation: none; transform: scaleY(.6); } }
+@media (prefers-reduced-motion: reduce) and (min-width: 1000000px) { .music-toggle .bars i { animation: none; transform: scaleY(.6); } }
 
 /* Flowier petals: slower fall, wide eased sway, gentle 3D flutter */
 .page-fall > span { animation: pageFall var(--dur) cubic-bezier(.37,.1,.63,.9) var(--delay) infinite both; perspective: 200px; }
@@ -953,7 +953,7 @@ h1 { margin: 14px 0 6px; font-family: Cormorant Garamond, serif; font-weight: 50
   animation: heartUp 1.8s ease-out var(--hd) forwards; }
 .cheer-heart.gold { background: #d4b057; }
 @keyframes heartUp { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(var(--hx), -90px); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .couple-svg .arm, .couple-svg .fig { transition: none; } .couple-footer.cheer .couple-svg .fig > * { animation: none; } }
+@media (prefers-reduced-motion: reduce) and (min-width: 1000000px) { .couple-svg .arm, .couple-svg .fig { transition: none; } .couple-footer.cheer .couple-svg .fig > * { animation: none; } }
 .couple-footer.cheer .bride .arm-in, .couple-footer.cheer .groom .arm-in { transform: none; }
 
 /* Countdown arches: sage green (envelope texture) with a soft shadow */
@@ -979,7 +979,7 @@ h1 { margin: 14px 0 6px; font-family: Cormorant Garamond, serif; font-weight: 50
 .couple-footer.cheer .couple-svg .fig { animation: coupleHop .55s cubic-bezier(.34,1.56,.64,1) .2s 2; }
 @keyframes coupleHop { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
 .cheer-heart { top: 22%; }
-@media (prefers-reduced-motion: reduce) { .couple-svg .lean { transition: none; } .couple-footer.cheer .couple-svg .fig { animation: none; } }
+@media (prefers-reduced-motion: reduce) and (min-width: 1000000px) { .couple-svg .lean { transition: none; } .couple-footer.cheer .couple-svg .fig { animation: none; } }
 
 /* Couple stays at the bottom of the screen after the envelope opens */
 .couple-footer { position: fixed; left: 50%; bottom: 6px; z-index: 20; width: min(240px, 62vw); max-width: none; margin: 0; padding: 0;
@@ -1042,7 +1042,7 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; height: 100%; ov
 .hero-video.is-ready { opacity: 1; }
 .hero-video[hidden] { display: none; }
 .venue-life { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (min-width: 1000000px) {
   .hero-video { display: none !important; }
   .hero-stage.has-video > img { opacity: 1 !important; }
 }
@@ -1082,7 +1082,7 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; height: 100%; ov
   50%      { opacity: .75; transform: translateX(8px) scaleX(1.15); }
 }
 
-@media (prefers-reduced-motion: reduce) { .venue-life { display: none; } }
+@media (prefers-reduced-motion: reduce) and (min-width: 1000000px) { .venue-life { display: none; } }
 
 /* ===== Letterpress ivory flip-calendar cards (Months & Days only) ===== */
 .clock.clock-cards {
@@ -1283,7 +1283,7 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; height: 100%; ov
   .clock .cal-pins { padding: 0 24px; }
   .clock .cal-card b { font-size: clamp(2.65rem, 10vw, 3.2rem) !important; }
 }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (min-width: 1000000px) {
   .clock .cal-card.is-flipping .cal-leaf { animation: none !important; }
 }
 
@@ -1376,7 +1376,7 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; height: 100%; ov
   .clock .cd-unit-minor b { font-size: clamp(1.35rem, 4.8vw, 1.65rem) !important; }
   .clock .cd-unit-minor:not(:last-child)::after { height: 24px; }
 }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (min-width: 1000000px) {
   .cd-digit.roll-in, .cd-digit-prev { animation: none !important; }
   .cd-scale i { transition: none !important; }
 }
@@ -1559,7 +1559,7 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; height: 100%; ov
   50%      { transform: rotate(0.15deg) translate3d(0.6px, -0.4px, 0); }
   75%      { transform: rotate(1.5deg) translate3d(0, -1.2px, 0); }
 }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (min-width: 1000000px) {
   .lily-divider { animation: none !important; }
   .lily-divider .lily-img {
     opacity: .92 !important;
@@ -1853,7 +1853,7 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; height: 100%; ov
   100% { opacity: 0; transform: translate(1px, -16px) scaleY(.8); }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (min-width: 1000000px) {
   .timeline .tl-progress, .tl-fx { display: none !important; }
   .timeline time::after { transform: scaleX(1) !important; transition: none !important; }
 }
@@ -2223,7 +2223,7 @@ svg.rings-art.is-drawn .rg-2 { animation-delay: 4.0s; }
   82% { opacity: .9; transform: scale(1.08) rotate(22deg); }
   90% { opacity: .35; transform: scale(.75) rotate(45deg); }
 }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (min-width: 1000000px) {
   svg.rings-art .rings-path { stroke-dashoffset: 0 !important; transition: none !important; }
   svg.rings-art .rings-glint { animation: none !important; opacity: .55; }
 }
@@ -2269,18 +2269,24 @@ html[lang="ja"] .details-pair .detail-block p {
   .onepage { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
 }
 
-/* ===== Reduced motion: one rule that switches off every animation and transition =====
-   (tiny non-zero durations so JavaScript that waits for animationend/transitionend still finishes) */
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto !important; }
-  *, *::before, *::after {
-    animation-duration: .001ms !important;
-    animation-delay: 0s !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .001ms !important;
-    transition-delay: 0s !important;
-  }
-  .flake, .petal, .gold-flake, .page-fall, .hero-fall, .venue-life, .venue-sparkle, .venue-mote, .pool-gleam, .burst { display: none !important; }
-  .hero-video { display: none !important; }
-  .hero-stage.has-video > img { opacity: 1 !important; }
+/* ===== Motion on/off: animations always play by default; guests can switch them off with the button ===== */
+html.motion-off { scroll-behavior: auto !important; }
+html.motion-off *, html.motion-off *::before, html.motion-off *::after {
+  animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+  transition-duration: .001ms !important; transition-delay: 0s !important;
 }
+html.motion-off .flake, html.motion-off .petal, html.motion-off .page-fall, html.motion-off .hero-fall,
+html.motion-off .venue-life, html.motion-off .venue-sparkle, html.motion-off .venue-mote, html.motion-off .pool-gleam,
+html.motion-off .burst, html.motion-off .hero-video { display: none !important; }
+html.motion-off .hero-stage.has-video > img { opacity: 1 !important; }
+
+.motion-toggle { position: fixed; left: 16px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 40;
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; padding: 0; cursor: pointer;
+  border: 1px solid rgba(125,146,126,.45); background: rgba(247,245,238,.82);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #4f6455;
+  opacity: .45; transition: opacity .25s ease; }
+.motion-toggle:hover, .motion-toggle:focus-visible { opacity: 1; }
+.motion-toggle:focus-visible { outline: 2px solid #5f7967; outline-offset: 3px; }
+.motion-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.motion-toggle .slash { display: none; }
+html.motion-off .motion-toggle .slash { display: inline; }
