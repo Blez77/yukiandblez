@@ -309,7 +309,7 @@ new IntersectionObserver((entries, obs) => {
   }).observe(invitation, { attributes: true, attributeFilter: ['class'] });
 })();
 
-// Background music: an original, generated piano + pad prelude (no audio file needed).
+// Background music: an original, generated solo-piano prelude (no audio file needed).
 // Starts softly on the seal tap (a user gesture, so browsers allow sound).
 (() => {
   const toggle = document.querySelector('#musicToggle');
@@ -319,7 +319,7 @@ new IntersectionObserver((entries, obs) => {
 
   let ctx, master, wet, timer, nextTime = 0, step = 0, playing = false;
   // Romantic & warm: F major love theme, 58 bpm
-  const BPM = 58, BEAT = 60 / BPM, EIGHTH = BEAT / 2;
+  const BPM = 52, BEAT = 60 / BPM, EIGHTH = BEAT / 2;
   const midi = (n) => 440 * Math.pow(2, (n - 69) / 12);
   // 8 bars per phrase, 2 bars per chord
   const bars = [
@@ -358,8 +358,8 @@ new IntersectionObserver((entries, obs) => {
   const init = () => {
     ctx = new AC();
     master = ctx.createGain(); master.gain.value = 0;
-    const tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 2300;
-    const rev = makeReverb(); wet = ctx.createGain(); wet.gain.value = 0.5;
+    const tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 1900;
+    const rev = makeReverb(); wet = ctx.createGain(); wet.gain.value = 0.42;
     const dry = ctx.createGain(); dry.gain.value = 0.7;
     tone.connect(dry).connect(master);
     tone.connect(rev).connect(wet).connect(master);
@@ -367,78 +367,52 @@ new IntersectionObserver((entries, obs) => {
     master.input = tone;
   };
 
-  // soft felt-piano note: two detuned partials with a quick attack and long decay
-  const piano = (n, t, vel, len = 2.8) => {
+  // soft, clear piano note: pure sine partials, gentle attack, long natural decay
+  const piano = (n, t, vel, len = 3.2) => {
     const g = ctx.createGain();
     g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(vel, t + 0.012);
-    g.gain.exponentialRampToValueAtTime(0.0008, t + len);
-    [[1, 'triangle', 1], [2, 'sine', 0.22], [3, 'sine', 0.06]].forEach(([h, type, amp], idx) => {
-      const o = ctx.createOscillator(); o.type = type;
-      o.frequency.value = midi(n) * h; o.detune.value = (idx ? 3 : -2);
+    g.gain.linearRampToValueAtTime(vel, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(vel * 0.35, t + 0.6);
+    g.gain.exponentialRampToValueAtTime(0.0006, t + len);
+    [[1, 1, -1], [2, 0.16, 2], [3, 0.04, 0], [4, 0.015, 1]].forEach(([h, amp, det]) => {
+      const o = ctx.createOscillator(); o.type = 'sine';
+      o.frequency.value = midi(n) * h; o.detune.value = det;
       const og = ctx.createGain(); og.gain.value = amp;
       o.connect(og).connect(g); o.start(t); o.stop(t + len + 0.1);
     });
     g.connect(master.input);
   };
 
-  // warm pad under each chord
+  // a barely-there warm bed under each chord (sine only, no buzz)
   const pad = (tones, t, dur) => {
     const g = ctx.createGain();
     g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(0.05, t + 2);
-    g.gain.setValueAtTime(0.05, t + dur - 1.4);
-    g.gain.linearRampToValueAtTime(0, t + dur + 0.6);
-    const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 650;
-    tones.slice(0, 3).forEach((n) => {
-      [-6, 6].forEach((det) => {
-        const o = ctx.createOscillator(); o.type = 'sawtooth';
-        o.frequency.value = midi(n); o.detune.value = det;
-        o.connect(f); o.start(t); o.stop(t + dur + 0.8);
-      });
+    g.gain.linearRampToValueAtTime(0.018, t + 2.5);
+    g.gain.setValueAtTime(0.018, t + dur - 1.6);
+    g.gain.linearRampToValueAtTime(0, t + dur + 0.8);
+    tones.slice(0, 2).forEach((n) => {
+      const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = midi(n);
+      o.connect(g); o.start(t); o.stop(t + dur + 1);
     });
-    f.connect(g).connect(master.input);
+    g.connect(master.input);
   };
 
-  // soft singing voice that doubles the melody (sine with slow swell and gentle vibrato)
-  const voice = (n, t, len, vel) => {
-    const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = midi(n);
-    const lfo = ctx.createOscillator(); lfo.frequency.value = 5.2;
-    const lfoAmt = ctx.createGain(); lfoAmt.gain.value = 0;
-    lfoAmt.gain.setValueAtTime(0, t); lfoAmt.gain.linearRampToValueAtTime(5, t + 0.6);
-    lfo.connect(lfoAmt).connect(o.detune);
-    const g = ctx.createGain();
-    g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(vel, t + 0.18);
-    g.gain.setValueAtTime(vel, t + Math.max(len - 0.25, 0.2));
-    g.gain.linearRampToValueAtTime(0, t + len + 0.35);
-    o.connect(g).connect(master.input);
-    o.start(t); lfo.start(t); o.stop(t + len + 0.5); lfo.stop(t + len + 0.5);
-  };
-
+  // flowing broken chords, with the melody on every other phrase
+  const ARP = { 0: 0, 2: 1, 3: 2, 4: 3, 6: 2 };
   const schedule = () => {
     while (nextTime < ctx.currentTime + 0.4) {
       const barNo = Math.floor(step / 8), pos = step % 8;
       const b = bars[barNo % 8], phrase = Math.floor(barNo / 8);
-      const h = () => (rnd() - 0.5) * 0.025;
+      const h = () => (rnd() - 0.5) * 0.02;
       if (pos === 0) {
-        piano(b.bass, nextTime, 0.17, 5.5);                                  // low bass
-        b.tones.forEach((n, i) => piano(n, nextTime + 0.035 * i + h(), 0.06, 4)); // rolled chord
+        piano(b.bass, nextTime, 0.12, 6);
         if (barNo % 2 === 0) pad(b.tones, nextTime, EIGHTH * 16);
       }
-      if (pos === 3) piano(b.tones[1], nextTime + h(), 0.045, 2.6);          // gentle inner movement
-      if (pos === 4) piano(b.tones[2], nextTime + h(), 0.05, 2.6);
-      if (pos === 7) piano(b.tones[1], nextTime + h(), 0.04, 2.4);
-      // the melody sings on every other phrase; the in-between phrases just breathe
-      if (phrase % 2 === 0) {
+      if (pos in ARP) piano(b.tones[ARP[pos]], nextTime + h(), pos === 0 ? 0.05 : 0.038, 3.4);
+      if (phrase % 2 === 1) {
         melody[barNo % 8].forEach(([p, n, len]) => {
-          if (p !== pos) return;
-          const dur = len * EIGHTH;
-          piano(n, nextTime + h(), 0.12, Math.max(dur * 1.6, 2.2));
-          voice(n, nextTime, dur, 0.035);
+          if (p === pos) piano(n, nextTime + h(), 0.085, Math.max(len * EIGHTH * 1.8, 2.6));
         });
-      } else if (pos === 0 && barNo % 2 === 0 && rnd() > 0.3) {
-        piano(b.tones[3] + 12, nextTime + 0.02, 0.045, 3.5);                 // a few high, soft notes
       }
       nextTime += EIGHTH; step++;
     }
