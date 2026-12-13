@@ -981,16 +981,3 @@ new IntersectionObserver((entries, obs) => {
     mo.observe(invitation, { attributes: true, attributeFilter: ['class'] });
   }
 })();
-
-// Motion on/off button: animations play by default; tapping switches them off (remembered on this device)
-(() => {
-  const btn = document.querySelector('#motionToggle');
-  if (!btn) return;
-  const off = document.documentElement.classList.contains('motion-off');
-  btn.setAttribute('aria-pressed', String(!off));
-  btn.setAttribute('aria-label', off ? 'Turn animations on' : 'Turn animations off');
-  btn.addEventListener('click', () => {
-    try { localStorage.setItem('motionOff', off ? '0' : '1'); } catch (e) {}
-    location.reload();
-  });
-})();

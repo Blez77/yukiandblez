@@ -2268,25 +2268,3 @@ html[lang="ja"] .details-pair .detail-block p {
   .couple-footer { height: calc(84px + env(safe-area-inset-bottom, 0px)); }
   .onepage { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
 }
-
-/* ===== Motion on/off: animations always play by default; guests can switch them off with the button ===== */
-html.motion-off { scroll-behavior: auto !important; }
-html.motion-off *, html.motion-off *::before, html.motion-off *::after {
-  animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
-  transition-duration: .001ms !important; transition-delay: 0s !important;
-}
-html.motion-off .flake, html.motion-off .petal, html.motion-off .page-fall, html.motion-off .hero-fall,
-html.motion-off .venue-life, html.motion-off .venue-sparkle, html.motion-off .venue-mote, html.motion-off .pool-gleam,
-html.motion-off .burst, html.motion-off .hero-video { display: none !important; }
-html.motion-off .hero-stage.has-video > img { opacity: 1 !important; }
-
-.motion-toggle { position: fixed; left: 16px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 40;
-  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; padding: 0; cursor: pointer;
-  border: 1px solid rgba(125,146,126,.45); background: rgba(247,245,238,.82);
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #4f6455;
-  opacity: .45; transition: opacity .25s ease; }
-.motion-toggle:hover, .motion-toggle:focus-visible { opacity: 1; }
-.motion-toggle:focus-visible { outline: 2px solid #5f7967; outline-offset: 3px; }
-.motion-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-.motion-toggle .slash { display: none; }
-html.motion-off .motion-toggle .slash { display: inline; }
