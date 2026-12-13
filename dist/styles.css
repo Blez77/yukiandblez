@@ -2268,3 +2268,19 @@ html[lang="ja"] .details-pair .detail-block p {
   .couple-footer { height: calc(84px + env(safe-area-inset-bottom, 0px)); }
   .onepage { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* ===== Reduced motion: one rule that switches off every animation and transition =====
+   (tiny non-zero durations so JavaScript that waits for animationend/transitionend still finishes) */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    transition-delay: 0s !important;
+  }
+  .flake, .petal, .gold-flake, .page-fall, .hero-fall, .venue-life, .venue-sparkle, .venue-mote, .pool-gleam, .burst { display: none !important; }
+  .hero-video { display: none !important; }
+  .hero-stage.has-video > img { opacity: 1 !important; }
+}
