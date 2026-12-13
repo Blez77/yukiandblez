@@ -365,6 +365,43 @@ new IntersectionObserver((entries, obs) => {
     tone.connect(rev).connect(wet).connect(master);
     master.connect(ctx.destination);
     master.input = tone;
+    seaWaves();
+  };
+
+  // soft sea waves: looping filtered noise that swells in and out like the tide
+  const seaWaves = () => {
+    const len = ctx.sampleRate * 4, buf = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) {
+      const d = buf.getChannelData(c); let last = 0;
+      for (let i = 0; i < len; i++) { last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 3.5; } // brown-ish noise
+    }
+    const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900;
+    const g = ctx.createGain(); g.gain.value = 0.05;
+    const swell = ctx.createOscillator(); swell.frequency.value = 1 / 9;          // one wave every ~9 s
+    const swellAmt = ctx.createGain(); swellAmt.gain.value = 0.04;
+    swell.connect(swellAmt).connect(g.gain);
+    const lfoF = ctx.createGain(); lfoF.gain.value = 450; swell.connect(lfoF).connect(lp.frequency);
+    src.connect(lp).connect(g).connect(master);
+    src.start(); swell.start();
+  };
+
+  // a little bird: 2-4 quick rising chirps, panned slightly, far away
+  const bird = (t) => {
+    const out = ctx.createGain(); out.gain.value = 0.028;
+    let node = out;
+    if (ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = Math.random() * 1.4 - 0.7; out.connect(p); node = p; }
+    node.connect(master);
+    const base = 2600 + Math.random() * 1400, count = 2 + Math.floor(Math.random() * 3);
+    for (let k = 0; k < count; k++) {
+      const st = t + k * (0.09 + Math.random() * 0.05), d = 0.06 + Math.random() * 0.04;
+      const o = ctx.createOscillator(); o.type = 'sine';
+      o.frequency.setValueAtTime(base * (0.85 + Math.random() * 0.1), st);
+      o.frequency.exponentialRampToValueAtTime(base * (1.25 + Math.random() * 0.25), st + d);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0, st); g.gain.linearRampToValueAtTime(1, st + 0.012); g.gain.exponentialRampToValueAtTime(0.001, st + d);
+      o.connect(g).connect(out); o.start(st); o.stop(st + d + 0.02);
+    }
   };
 
   // soft, clear piano note: pure sine partials, gentle attack, long natural decay
@@ -404,6 +441,7 @@ new IntersectionObserver((entries, obs) => {
       const barNo = Math.floor(step / 8), pos = step % 8;
       const b = bars[barNo % 8], phrase = Math.floor(barNo / 8);
       const h = () => (rnd() - 0.5) * 0.02;
+      if (pos === 4 && Math.random() < 0.22) bird(nextTime + Math.random() * BEAT);   // an occasional bird
       if (pos === 0) {
         piano(b.bass, nextTime, 0.12, 6);
         if (barNo % 2 === 0) pad(b.tones, nextTime, EIGHTH * 16);
