@@ -309,7 +309,7 @@ new IntersectionObserver((entries, obs) => {
   }).observe(invitation, { attributes: true, attributeFilter: ['class'] });
 })();
 
-// Background music: an original, generated solo-piano prelude (no audio file needed).
+// Background music: an original, generated solo-piano theme (storybook-film mood) (no audio file needed).
 // Starts softly on the seal tap (a user gesture, so browsers allow sound).
 (() => {
   const toggle = document.querySelector('#musicToggle');
@@ -318,30 +318,30 @@ new IntersectionObserver((entries, obs) => {
   if (!toggle || !seal || !AC) return;
 
   let ctx, master, wet, timer, nextTime = 0, step = 0, playing = false;
-  // Romantic & warm: F major love theme, 58 bpm
-  const BPM = 52, BEAT = 60 / BPM, EIGHTH = BEAT / 2;
+  // Original theme in a gentle, nostalgic "storybook film" mood (C major, 63 bpm).
+  // One chord per bar: IVmaj7 - V6 - iiim7 - vim7 - ii9 - V7sus - Imaj7 - bVImaj7 (wistful turn back home)
+  const BPM = 63, BEAT = 60 / BPM, EIGHTH = BEAT / 2;
   const midi = (n) => 440 * Math.pow(2, (n - 69) / 12);
-  // 8 bars per phrase, 2 bars per chord
   const bars = [
     { bass: 41, tones: [53, 57, 60, 64] },  // Fmaj7
-    { bass: 41, tones: [53, 57, 60, 64] },
+    { bass: 43, tones: [55, 59, 62, 64] },  // G6
+    { bass: 40, tones: [52, 55, 59, 62] },  // Em7
+    { bass: 45, tones: [57, 60, 64, 67] },  // Am7
     { bass: 38, tones: [50, 53, 57, 64] },  // Dm9
-    { bass: 38, tones: [50, 53, 57, 64] },
-    { bass: 34, tones: [50, 53, 57, 62] },  // Bbmaj7
-    { bass: 34, tones: [50, 53, 57, 62] },
-    { bass: 36, tones: [55, 58, 60, 65] },  // C7sus
-    { bass: 36, tones: [55, 60, 64, 67] }   // C
+    { bass: 43, tones: [55, 60, 62, 65] },  // G7sus4
+    { bass: 36, tones: [55, 59, 60, 64] },  // Cmaj7
+    { bass: 44, tones: [56, 60, 63, 67] }   // Abmaj7
   ];
-  // singing melody: [eighth position in bar, note, length in eighths]
+  // our own melody: [eighth position in bar, note, length in eighths]
   const melody = [
-    [[0, 69, 3], [3, 72, 1], [4, 76, 4]],
-    [[0, 74, 2], [2, 72, 2], [4, 69, 4]],
-    [[0, 77, 3], [3, 76, 1], [4, 74, 2], [6, 72, 2]],
-    [[0, 69, 6]],
-    [[0, 74, 3], [3, 72, 1], [4, 70, 2], [6, 69, 2]],
-    [[0, 67, 2], [2, 69, 2], [4, 74, 4]],
-    [[0, 72, 4], [4, 67, 2], [6, 70, 2]],
-    [[0, 69, 3], [3, 67, 1], [4, 64, 4]]
+    [[0, 72, 2], [2, 74, 1], [3, 76, 3], [6, 79, 2]],
+    [[0, 76, 3], [3, 74, 1], [4, 71, 2], [6, 74, 2]],
+    [[0, 71, 2], [2, 72, 2], [4, 74, 4]],
+    [[0, 76, 6], [6, 72, 2]],
+    [[0, 74, 2], [2, 76, 2], [4, 77, 3], [7, 76, 1]],
+    [[0, 74, 4], [4, 72, 2], [6, 71, 2]],
+    [[0, 71, 3], [3, 72, 1], [4, 76, 4]],
+    [[0, 75, 4], [4, 72, 4]]
   ];
   let seed = 2027;
   const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
@@ -409,9 +409,11 @@ new IntersectionObserver((entries, obs) => {
         if (barNo % 2 === 0) pad(b.tones, nextTime, EIGHTH * 16);
       }
       if (pos in ARP) piano(b.tones[ARP[pos]], nextTime + h(), pos === 0 ? 0.05 : 0.038, 3.4);
-      if (phrase % 2 === 1) {
+      if (phrase % 3 !== 2) {                       // two phrases of melody, then one that just breathes
         melody[barNo % 8].forEach(([p, n, len]) => {
-          if (p === pos) piano(n, nextTime + h(), 0.085, Math.max(len * EIGHTH * 1.8, 2.6));
+          if (p !== pos) return;
+          piano(n, nextTime + h(), 0.085, Math.max(len * EIGHTH * 1.8, 2.6));
+          if (phrase % 3 === 1) piano(n + 12, nextTime + 0.01, 0.022, 2.2);   // music-box shimmer
         });
       }
       nextTime += EIGHTH; step++;
