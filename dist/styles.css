@@ -2269,4 +2269,4 @@ html[lang="ja"] .details-pair .detail-block p {
   .onepage { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
 }
 
-.timeline span{display:block;margin-top:3px;padding:0 10px;font-style:italic;font-size:.95rem;color:#6c6a60}
+.timeline .tl-text span{display:block;margin-top:3px;padding:0 10px;font-style:italic;font-size:.95rem;color:#6c6a60}
