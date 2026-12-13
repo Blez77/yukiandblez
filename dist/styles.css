@@ -1690,11 +1690,11 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; height: 100%; ov
   position: absolute;
   left: 50%;
   top: 0;
-  width: 1.5px;
+  width: 1px;
   height: var(--tl-p, 0%);
   translate: -50% 0;
   background: linear-gradient(180deg, #7d9680 0%, #5c7a62 72%, #c9a64c 100%);
-  box-shadow: 0 0 6px rgba(201, 166, 76, .35);
+  box-shadow: none;
   pointer-events: none;
   z-index: 1;
   transition: height .14s linear;
@@ -1705,8 +1705,8 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; height: 100%; ov
   position: absolute;
   left: 50%;
   bottom: 0;
-  width: 5px;
-  height: 5px;
+  width: 4px;
+  height: 4px;
   translate: -50% 50%;
   border-radius: 50%;
   background: radial-gradient(circle, #fffef6 15%, #dfb958 65%, #b58d31 100%);

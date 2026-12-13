@@ -780,37 +780,37 @@ new IntersectionObserver((entries, obs) => {
     };
 
     // 0: Ceremony (rings) — solitaire diamond glint
-    addFx(0, [
+    addFx(1, [
       { cls: 'tl-glint', css: 'left:38%;top:27%;--gs:11px;--gd:3.6s;--gdel:0s' },
       { cls: 'tl-glint', css: 'left:64%;top:50%;--gs:7px;--gd:4.4s;--gdel:-1.8s' }
     ]);
     // 1: Cocktail & pictorial — champagne bubbles rising above clinking coupes
-    addFx(1, [
+    addFx(2, [
       { cls: 'tl-bubble', css: 'left:48%;top:34%;--bs:3.5px;--bd:2.8s;--bdel:0s;--bx:-2px' },
       { cls: 'tl-bubble', css: 'left:54%;top:30%;--bs:2.8px;--bd:3.3s;--bdel:-1.1s;--bx:3px' },
       { cls: 'tl-bubble', css: 'left:50%;top:24%;--bs:3px;--bd:3.6s;--bdel:-2.1s;--bx:1px' }
     ]);
     // 2: Dinner — warm flickering taper candle flame
-    addFx(2, [
+    addFx(3, [
       { cls: 'tl-flame', css: 'left:69%;top:13%' }
     ]);
     // 3: Thank-you speech — champagne sparkle & soft glint
-    addFx(3, [
+    addFx(4, [
       { cls: 'tl-bubble', css: 'left:36%;top:24%;--bs:3px;--bd:3.2s;--bdel:-.4s;--bx:2px' },
       { cls: 'tl-glint', css: 'left:66%;top:42%;--gs:8px;--gd:4.2s;--gdel:-1.3s' }
     ]);
     // 4: Music & drinks — tiny musical notes drifting from the gramophone horn
-    addFx(4, [
+    addFx(5, [
       { cls: 'tl-note', css: 'left:68%;top:22%;--bd:3.6s;--bdel:0s;--bx:4px', text: '♪' },
       { cls: 'tl-note', css: 'left:78%;top:32%;--bd:4.1s;--bdel:-1.9s;--bx:5px', text: '♫' }
     ]);
     // 5: Late-night bites — soft warm aroma wisps beneath the cloche
-    addFx(5, [
+    addFx(6, [
       { cls: 'tl-steam', css: 'left:28%;top:48%;--bd:3.3s;--bdel:0s' },
       { cls: 'tl-steam', css: 'left:72%;top:52%;--bd:3.8s;--bdel:-1.6s' }
     ]);
     // 6: Send-off — twinkling golden sparkler tips
-    addFx(6, [
+    addFx(7, [
       { cls: 'tl-glint', css: 'left:33%;top:31%;--gs:12px;--gd:2.1s;--gdel:0s' },
       { cls: 'tl-glint', css: 'left:69%;top:35%;--gs:12px;--gd:2.3s;--gdel:-.9s' },
       { cls: 'tl-glint', css: 'left:52%;top:22%;--gs:8px;--gd:2.7s;--gdel:-1.5s' }
