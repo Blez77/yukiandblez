@@ -2257,3 +2257,14 @@ html[lang="ja"] .details-pair .detail-block p {
 /* quieter music button */
 .music-toggle { opacity: .45; transition: opacity .25s ease, transform .2s ease; }
 .music-toggle:hover, .music-toggle:focus-visible { opacity: 1; }
+
+/* Real phones: let the frosted bottom bar reach the very bottom of the screen
+   (home-indicator area and behind Safari's toolbar), so no text shows through a gap */
+.couple-footer { height: calc(92px + env(safe-area-inset-bottom, 0px)); padding-bottom: calc(4px + env(safe-area-inset-bottom, 0px)); }
+.couple-footer::before { inset: 0 0 -120px 0; }
+.onepage { padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
+.music-toggle { bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 520px) {
+  .couple-footer { height: calc(84px + env(safe-area-inset-bottom, 0px)); }
+  .onepage { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
+}

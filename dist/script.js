@@ -857,7 +857,7 @@ new IntersectionObserver((entries, obs) => {
       settingLabel: 'Setting',
       settingText: 'An intimate celebration with those dearest to us.',
       kindNoteLabel: 'Kind note',
-      kindNoteText: 'Welcome drinks and grazing from 3:00 PM.<br />The ceremony begins at 4:30 PM, so come whenever suits you.',
+      kindNoteText: 'Welcome drinks and grazing from 3:00&nbsp;PM.<br />The ceremony begins at 4:30&nbsp;PM, so come whenever suits you.',
       tl1: 'Ceremony',
       tl2: 'Cocktail & pictorial',
       tl3: 'Dinner',
