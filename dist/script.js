@@ -223,19 +223,23 @@ if (updateCountdown()) setInterval(updateCountdown, 60000);
 })();
 
 document.querySelector('#calendarButton').addEventListener('click', () => {
-  const format = (date) => date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
-  const body = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Our Wedding Day//EN',
-    'BEGIN:VEVENT', `DTSTART:${format(eventStart)}`, `DTEND:${format(eventEnd)}`,
-    'SUMMARY:Our Wedding Day', 'LOCATION:Prive by the Sea',
-    'DESCRIPTION:Intimate ceremony followed by dinner and celebration.',
-    'END:VEVENT', 'END:VCALENDAR'
-  ].join('\r\n');
-  const link = document.createElement('a');
-  link.href = URL.createObjectURL(new Blob([body], { type: 'text/calendar' }));
-  link.download = 'our-wedding-day.ics';
-  link.click();
-  URL.revokeObjectURL(link.href);
+  // Android (and in-app browsers there): Google Calendar. iPhone/Mac/others: a real .ics file,
+  // which opens the "Add to Calendar" sheet. Blob downloads don't work on phones or in-app browsers.
+  const ua = navigator.userAgent || '';
+  const target = (window.top && window.top !== window) ? window.top : window;
+  if (/Android/i.test(ua)) {
+    const q = new URLSearchParams({
+      action: 'TEMPLATE',
+      text: 'Yuki & Blez Wedding',
+      dates: '20270418T083000Z/20270418T140000Z',
+      location: 'Privé by the Sea, Mactan, Cebu',
+      details: 'Ceremony at 4:30 PM. Welcome drinks and grazing from 3:00 PM.'
+    });
+    window.open('https://calendar.google.com/calendar/render?' + q.toString(), '_blank') ||
+      (target.location.href = 'https://calendar.google.com/calendar/render?' + q.toString());
+  } else {
+    target.location.href = new URL('our-wedding-day.ics', location.href).href;
+  }
 });
 
 const timeline = document.querySelector('.timeline');

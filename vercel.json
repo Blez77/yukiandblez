@@ -1,3 +1,18 @@
 {
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/our-wedding-day.ics",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/calendar; charset=utf-8"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "inline; filename=\"our-wedding-day.ics\""
+        }
+      ]
+    }
+  ]
 }
